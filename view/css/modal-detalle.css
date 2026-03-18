@@ -1,0 +1,318 @@
+/* ============================================================
+   modal-detalle.css – Modal de vista detalle de libro
+   ============================================================ */
+
+/* ── Tamaño del modal ──────────────────────────────────────── */
+.modal-detalle {
+    max-width: 760px;
+    overflow: hidden;
+}
+
+/* ── Header con degradado ──────────────────────────────────── */
+.modal-detalle__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.8rem 1.8rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 55%, #312e81 100%);
+    position: relative;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Botón cerrar sobre el fondo oscuro */
+.modal-detalle__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, .15) !important;
+    color: #fff !important;
+    border-radius: 50% !important;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    padding: 0 !important;
+    backdrop-filter: blur(6px);
+}
+
+.modal-detalle__close:hover {
+    background: rgba(255, 255, 255, .3) !important;
+    color: #fff !important;
+}
+
+/* ── Portada ───────────────────────────────────────────────── */
+.modal-detalle__cover-wrap {
+    flex-shrink: 0;
+    width: 100px;
+    height: 140px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    border: 3px solid rgba(255, 255, 255, .25);
+}
+
+.modal-detalle__cover-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .15) 0%, rgba(255, 255, 255, .05) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.modal-detalle__cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Info del header ───────────────────────────────────────── */
+.modal-detalle__header-info {
+    flex: 1;
+    min-width: 0;
+    padding-right: 2.5rem;
+}
+
+.modal-detalle__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: .6rem;
+}
+
+.modal-detalle__badges .badge {
+    background: rgba(255, 255, 255, .2);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, .25);
+}
+
+.modal-detalle__titulo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.02em;
+    line-height: 1.25;
+    margin-bottom: .35rem;
+}
+
+.modal-detalle__autor {
+    font-size: .9rem;
+    color: rgba(255, 255, 255, .8);
+    font-weight: 500;
+    margin-bottom: .6rem;
+}
+
+.modal-detalle__meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .75rem;
+    color: rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .15);
+    border-radius: 999px;
+    padding: .2rem .65rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+}
+
+/* ── Body ──────────────────────────────────────────────────── */
+.modal-detalle__body {
+    padding: 1.5rem 1.8rem;
+}
+
+/* Stat-cards de precio / stock / año */
+.modal-detalle__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.stat-card {
+    flex: 1;
+    min-width: 80px;
+    background: var(--bg-hover);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .2rem;
+    text-align: center;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.stat-card__value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.stat-card__label {
+    font-size: .7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* Secciones internas */
+.modal-detalle__section {
+    margin-bottom: 1.25rem;
+}
+
+.modal-detalle__section-title {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: .65rem;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.modal-detalle__desc {
+    font-size: .9rem;
+    color: var(--text);
+    line-height: 1.7;
+    background: var(--bg-hover);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .9rem 1rem;
+}
+
+/* Grid de detalles técnicos */
+.modal-detalle__details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .55rem;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .84rem;
+    padding: .45rem .7rem;
+    background: var(--bg-hover);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+}
+
+.detail-row__label {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.detail-row__value {
+    color: var(--text);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── Footer ────────────────────────────────────────────────── */
+.modal-detalle__footer {
+    justify-content: space-between;
+}
+
+/* ── Botón Agregar al carrito ──────────────────────────────── */
+.btn-comprar {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: .88rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, .4);
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: -.01em;
+}
+
+.btn-comprar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .18) 0%, transparent 60%);
+}
+
+.btn-comprar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(99, 102, 241, .55);
+    filter: brightness(1.06);
+}
+
+.btn-comprar:active {
+    transform: scale(.97);
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .modal-detalle__header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.4rem 1.2rem 1.2rem;
+    }
+
+    .modal-detalle__cover-wrap {
+        width: 80px;
+        height: 110px;
+    }
+
+    .modal-detalle__header-info {
+        padding-right: 0;
+    }
+
+    .modal-detalle__badges,
+    .modal-detalle__meta-row {
+        justify-content: center;
+    }
+
+    .modal-detalle__details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-detalle__footer {
+        flex-direction: column-reverse;
+        gap: .5rem;
+    }
+
+    .btn-comprar {
+        width: 100%;
+        justify-content: center;
+    }
+}

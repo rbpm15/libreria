@@ -1,0 +1,149 @@
+/* ============================================================
+   navbar.css – Barra de navegación superior
+   ============================================================ */
+
+.navbar {
+    background: var(--bg-glass);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0 2.5rem;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -.02em;
+}
+
+.navbar__brand .brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.navbar__stats {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+.navbar__right {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+
+.stat-pill,
+.nav-cart-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .4rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: all var(--transition);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+}
+
+.nav-cart-btn i {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.stat-pill:hover,
+.nav-cart-btn:hover {
+    border-color: var(--border-focus);
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+}
+
+.stat-pill span {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar__stats {
+        display: none;
+    }
+}
+
+/* ── User Avatar Colors ──────────────────────────────────── */
+.navbar__user-btn {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: .2rem;
+    border-radius: 999px;
+    transition: background-color var(--transition);
+    margin-left: .5rem;
+}
+
+.navbar__user-btn:hover {
+    background: var(--bg-hover);
+}
+
+.navbar__user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background-color: transparent;
+    color: #64748b;
+}
+
+.navbar__avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar__user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}

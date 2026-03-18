@@ -1,0 +1,495 @@
+/* ============================================================
+   carrito.css – Estilos del módulo de carrito de compras
+   ============================================================ */
+
+/* ── Badge del badge del navbar ────────────────────────────── */
+.nav-cart-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-hover);
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: all var(--transition);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.nav-cart-btn:hover {
+    background: var(--primary-glow);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 2px 6px var(--primary-glow);
+    pointer-events: none;
+    transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), opacity .15s;
+}
+
+.cart-badge.hidden {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.cart-badge.pulse {
+    animation: badgePulse .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes badgePulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.4);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ── Layout de la página de carrito ────────────────────────── */
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Tabla del carrito ─────────────────────────────────────── */
+.cart-table-wrap {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+}
+
+.cart-table thead th {
+    background: var(--bg-hover);
+    padding: .9rem 1.1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-muted);
+    border-bottom: 1.5px solid var(--border);
+    white-space: nowrap;
+}
+
+.cart-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+}
+
+.cart-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.cart-table tbody tr:hover {
+    background: var(--bg-stripe);
+}
+
+.cart-table td {
+    padding: 1rem 1.1rem;
+    vertical-align: middle;
+    color: var(--text);
+}
+
+/* Celda del libro con portada */
+.cart-book-cell {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    min-width: 200px;
+}
+
+.cart-book-cover {
+    width: 44px;
+    height: 60px;
+    border-radius: var(--radius-xs);
+    object-fit: cover;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, .85);
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.cart-book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-book-name {
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    font-size: .9rem;
+}
+
+.cart-book-author {
+    font-size: .77rem;
+    color: var(--text-muted);
+    margin-top: .15rem;
+}
+
+.cart-book-cat {
+    font-size: .72rem;
+    color: var(--primary);
+    font-weight: 500;
+    margin-top: .15rem;
+}
+
+/* Control de cantidad */
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--bg-card);
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn:hover {
+    background: var(--primary-glow);
+    color: var(--primary);
+}
+
+.qty-input {
+    width: 44px;
+    height: 32px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    font-family: var(--font);
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--text);
+    background: transparent;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Precio y subtotal */
+.cart-price {
+    font-weight: 500;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cart-subtotal {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Botón eliminar ítem */
+.btn-cart-remove {
+    background: rgba(239, 68, 68, .08);
+    border: none;
+    color: var(--danger);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    font-size: .85rem;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cart-remove:hover {
+    background: var(--danger);
+    color: #fff;
+    transform: scale(1.08);
+}
+
+/* ── Empty state del carrito ───────────────────────────────── */
+.cart-empty-fullpage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.cart-empty {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 4rem 3rem;
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 420px;
+    width: 100%;
+}
+
+.cart-empty-icon {
+    font-size: 4.5rem;
+    margin-bottom: 1.25rem;
+    opacity: .35;
+    display: block;
+    animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.cart-empty h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: .5rem;
+}
+
+.cart-empty p {
+    font-size: .9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Panel de resumen ──────────────────────────────────────── */
+.cart-summary {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.cart-summary__header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 1.25rem 1.4rem;
+    color: #fff;
+}
+
+.cart-summary__header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+}
+
+.cart-summary__header p {
+    font-size: .8rem;
+    opacity: .78;
+    margin-top: .15rem;
+}
+
+.cart-summary__body {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .88rem;
+}
+
+.summary-row__label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.summary-row__value {
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-divider {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    margin: .25rem 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0 .25rem;
+}
+
+.summary-total__label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.summary-total__value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.03em;
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: .85rem;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    font-family: var(--font);
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    box-shadow: 0 4px 14px var(--primary-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    letter-spacing: -.01em;
+}
+
+.btn-checkout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px var(--primary-glow);
+    filter: brightness(1.07);
+}
+
+.btn-checkout:active {
+    transform: scale(.98);
+}
+
+.btn-vaciar {
+    width: 100%;
+    padding: .65rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: none;
+    color: var(--danger);
+    font-family: var(--font);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+}
+
+.btn-vaciar:hover {
+    background: rgba(239, 68, 68, .08);
+    border-color: var(--danger);
+}
+
+/* ── Botón "Agregar al carrito" en botones del detalle ─────── */
+.btn-comprar {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #fff;
+    border: none;
+    padding: .55rem 1.15rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    transition: all var(--transition);
+    box-shadow: 0 3px 10px rgba(16, 185, 129, .25);
+    white-space: nowrap;
+}
+
+.btn-comprar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, .32);
+    filter: brightness(1.08);
+}
+
+/* Botón cart inline en tabla */
+.btn-icon.cart {
+    background: rgba(16, 185, 129, .1);
+    color: #059669;
+}
+
+.btn-icon.cart:hover {
+    background: #10b981;
+    color: #fff;
+    transform: scale(1.08);
+}
